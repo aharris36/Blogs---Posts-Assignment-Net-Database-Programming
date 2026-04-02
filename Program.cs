@@ -6,23 +6,54 @@ var logger = LogManager.Setup().LoadConfigurationFromFile(path).GetCurrentClassL
 
 logger.Info("Program started");
 
-// Create and save a new Blog
-Console.Write("Enter a name for a new Blog: ");
-var name = Console.ReadLine();
+do{
+  Console.WriteLine("1- Display All Blogs");
+  Console.WriteLine("2- Add Blog");
+  Console.WriteLine("3- Create Post");
+  Console.WriteLine("4- Display Posts");
+  Console.WriteLine("Enter to quit");
+  string? choice = Console.ReadLine();
+  logger.Info("User choice: {Choice}", choice);
 
-var blog = new Blog { Name = name };
+  var db = new DataContext();
 
-var db = new DataContext();
-db.AddBlog(blog);
-logger.Info("Blog added - {name}", name);
+  if (choice == "1")
+  {
+    // Display all Blogs from the database
+    var query = db.Blogs.OrderBy(b => b.Name);
 
-// Display all Blogs from the database
-var query = db.Blogs.OrderBy(b => b.Name);
+    Console.WriteLine("All blogs in the database:");
+    foreach (var item in query)
+    {
+      Console.WriteLine(item.Name);
+    }
+  }
+  else if (choice == "2")
+  {
+    // Create and save a new Blog
+    Console.Write("Enter a name for a new Blog: ");
+    var name = Console.ReadLine();
 
-Console.WriteLine("All blogs in the database:");
-foreach (var item in query)
-{
-  Console.WriteLine(item.Name);
-}
+    var blog = new Blog { Name = name };
+
+    db.AddBlog(blog);
+    logger.Info("Blog added - {name}", name);
+
+  }
+  else if (choice == "3")
+  {
+    //tbd: creating posts
+  }
+  else if (choice == "4")
+  {
+    //tbd: displaying posts
+  }
+  else if (string.IsNullOrEmpty(choice)) {
+      break;
+    } 
+  else {
+    logger.Info("Invalid choice");
+  }
+} while (true);
 
 logger.Info("Program ended");
