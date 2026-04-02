@@ -1,4 +1,5 @@
-﻿using NLog;
+﻿using System.Data.Common;
+using NLog;
 string path = Directory.GetCurrentDirectory() + "//nlog.config";
 
 // create instance of Logger
@@ -33,7 +34,12 @@ do{
     // Create and save a new Blog
     Console.Write("Enter a name for a new Blog: ");
     var name = Console.ReadLine();
-
+    while (string.IsNullOrEmpty(name))
+    {
+      logger.Error("Name can not be blank.");
+      Console.Write("Enter a name for a new Blog: ");
+      name = Console.ReadLine();
+    }
     var blog = new Blog { Name = name };
 
     db.AddBlog(blog);
@@ -42,11 +48,17 @@ do{
   }
   else if (choice == "3")
   {
-    //tbd: creating posts
+    //blog selection
+
+    //get post details and then create post
+
   }
   else if (choice == "4")
   {
-    //tbd: displaying posts
+    //blog selection -- add "all" option
+
+    //display all info for each post under the blog. also count number of posts
+
   }
   else if (string.IsNullOrEmpty(choice)) {
       break;
