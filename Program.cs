@@ -8,10 +8,10 @@ var logger = LogManager.Setup().LoadConfigurationFromFile(path).GetCurrentClassL
 logger.Info("Program started");
 
 do{
-  Console.WriteLine("1- Display All Blogs");
-  Console.WriteLine("2- Add Blog");
-  Console.WriteLine("3- Create Post");
-  Console.WriteLine("4- Display Posts");
+  Console.WriteLine("1) Display All Blogs");
+  Console.WriteLine("2) Add Blog");
+  Console.WriteLine("3) Create Post");
+  Console.WriteLine("4) Display Posts");
   Console.WriteLine("Enter to quit");
   string? choice = Console.ReadLine();
   logger.Info("User choice: {Choice}", choice);
@@ -49,16 +49,45 @@ do{
   else if (choice == "3")
   {
     //blog selection
-    Console.Write("Select the blog you'd like to post to:");
-    //get post details and then create post
-
+    Console.WriteLine("Select the blog you'd like to post to:");
+    foreach (var item in db.Blogs)
+    {
+      Console.WriteLine(item.BlogId+") "+item.Name);
+    }
+    string? blogId = Console.ReadLine();
+    if (string.IsNullOrEmpty(blogId)){logger.Error("Blog Id is blank!");}
+    else if (db.Blogs.Any(b => b.BlogId == int.Parse(blogId)))
+    {
+      // continue post creation
+    }
+    else
+    {
+      logger.Error("There is not a blog with this Id.");
+    }
   }
   else if (choice == "4")
   {
     //blog selection -- add "all" option
-
-    //display all info for each post under the blog. also count number of posts
-
+    Console.WriteLine("Select the blog you'd like to post to:");
+    Console.WriteLine("0) All Blogs");
+    foreach (var item in db.Blogs)
+    {
+      Console.WriteLine(item.BlogId+") "+item.Name);
+    }
+    string? blogId = Console.ReadLine();
+    if (string.IsNullOrEmpty(blogId)){logger.Error("Blog Id is blank!");}
+    else if (blogId == "0")
+    {
+      //display every post
+    }
+    else if (db.Blogs.Any(b => b.BlogId == int.Parse(blogId)))
+    {
+      // continue post display
+    }
+    else
+    {
+      logger.Error("There is not a blog with this Id.");
+    }
   }
   else if (string.IsNullOrEmpty(choice)) {
       break;
