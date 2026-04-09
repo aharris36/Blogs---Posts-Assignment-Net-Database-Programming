@@ -58,7 +58,9 @@ do{
     if (string.IsNullOrEmpty(blogId)){logger.Error("Blog Id is blank!");}
     else if (db.Blogs.Any(b => b.BlogId == int.Parse(blogId)))
     {
+      logger.Info("Blog chosen: (Blog {BlogId})", blogId);
       // continue post creation
+
     }
     else
     {
@@ -78,10 +80,12 @@ do{
     if (string.IsNullOrEmpty(blogId)){logger.Error("Blog Id is blank!");}
     else if (blogId == "0")
     {
+      logger.Info("Blog chosen: All");
       //display every post
     }
     else if (db.Blogs.Any(b => b.BlogId == int.Parse(blogId)))
     {
+      logger.Info("Blog chosen: (Blog {BlogId})", blogId);
       // continue post display
     }
     else
