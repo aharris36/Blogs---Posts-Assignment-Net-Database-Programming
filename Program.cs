@@ -82,11 +82,21 @@ do{
     {
       logger.Info("Blog chosen: All");
       //display every post
+      int postCount = db.Posts.Count();
+      Console.WriteLine(postCount+" posts returned:");
+      foreach(var obj in db.Posts){
+        Console.WriteLine($"existing post");
+      }
     }
     else if (db.Blogs.Any(b => b.BlogId == int.Parse(blogId)))
     {
       logger.Info("Blog chosen: (Blog {BlogId})", blogId);
       // continue post display
+      int postCount = db.Posts.Where(b => b.BlogId == int.Parse(blogId)).Count();
+      Console.WriteLine(postCount+" posts returned:");
+      foreach(var obj in db.Posts.Where(b => b.BlogId == int.Parse(blogId))){
+        Console.WriteLine($"existing post");
+      }
     }
     else
     {
