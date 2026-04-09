@@ -33,8 +33,8 @@ do{
   {
     var query = db.Blogs.OrderBy(b => b.Name);
     // Create and save a new Blog
-    Console.Write("Enter a name for a new Blog: ");
-    var name = Console.ReadLine();
+    Console.WriteLine("Enter a name for a new Blog: ");
+    string? name = Console.ReadLine();
     if (string.IsNullOrEmpty(name)||db.Blogs.Any(c => c.Name == name))
     {
       if (string.IsNullOrEmpty(name)){logger.Error("Name can not be blank.");}
@@ -59,8 +59,24 @@ do{
     else if (db.Blogs.Any(b => b.BlogId == int.Parse(blogId)))
     {
       logger.Info("Blog chosen: (Blog {BlogId})", blogId);
+      string blogName = db.Blogs.SingleOrDefault(b => b.BlogId == int.Parse(blogId)).Name;
       // continue post creation
-
+      Console.WriteLine("Enter post title.");
+      string? title = Console.ReadLine();
+      if(string.IsNullOrEmpty(title)){logger.Error("Title can not be blank.");}
+      else
+      {
+        Console.WriteLine("Enter post content.");
+        string? content = Console.ReadLine();
+        if(string.IsNullOrEmpty(content)){logger.Error("Content can not be blank.");}
+        else
+        {
+          var post = new Post{Title=title, Content=content, BlogId=int.Parse(blogId)};
+          db.AddPost(post);
+          logger.Info("Post added to {blogName} - {title}", blogName, title); 
+        }
+      }
+      
     }
     else
     {
@@ -70,7 +86,7 @@ do{
   else if (choice == "4")
   {
     //blog selection -- add "all" option
-    Console.WriteLine("Select the blog you'd like to post to:");
+    Console.WriteLine("Select the blog you'd like to view:");
     Console.WriteLine("0) All Blogs");
     foreach (var item in db.Blogs)
     {
