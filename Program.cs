@@ -59,7 +59,6 @@ do{
     else if (db.Blogs.Any(b => b.BlogId == int.Parse(blogId)))
     {
       logger.Info("Blog chosen: (Blog {BlogId})", blogId);
-      string blogName = db.Blogs.SingleOrDefault(b => b.BlogId == int.Parse(blogId)).Name;
       // continue post creation
       Console.WriteLine("Enter post title.");
       string? title = Console.ReadLine();
@@ -73,7 +72,7 @@ do{
         {
           var post = new Post{Title=title, Content=content, BlogId=int.Parse(blogId)};
           db.AddPost(post);
-          logger.Info("Post added to {blogName} - {title}", blogName, title); 
+          logger.Info("Post added to {blogName} - {title}", db.Blogs.Single(b => b.BlogId == int.Parse(blogId)).Name, title); 
         }
       }
       
@@ -100,8 +99,10 @@ do{
       //display every post
       int postCount = db.Posts.Count();
       Console.WriteLine(postCount+" posts returned:");
-      foreach(var obj in db.Posts){
-        Console.WriteLine($"existing post");
+      foreach(var obj in db.Posts.Join(db.Blogs, Posts => Posts.BlogId, Blogs => Blogs.BlogId, 
+      (Posts, Blogs) => new { Title = Posts.Title, BlogName = Blogs.Name, Content = Posts.Content})){
+        Console.WriteLine(obj.Title +" - "+ obj.BlogName);
+        Console.WriteLine(obj.Content);
       }
     }
     else if (db.Blogs.Any(b => b.BlogId == int.Parse(blogId)))
@@ -110,8 +111,10 @@ do{
       // continue post display
       int postCount = db.Posts.Where(b => b.BlogId == int.Parse(blogId)).Count();
       Console.WriteLine(postCount+" posts returned:");
-      foreach(var obj in db.Posts.Where(b => b.BlogId == int.Parse(blogId))){
-        Console.WriteLine($"existing post");
+      foreach(var obj in db.Posts.Join(db.Blogs, Posts => Posts.BlogId, Blogs => Blogs.BlogId, 
+      (Posts, Blogs) => new { Title = Posts.Title, BlogName = Blogs.Name, Content = Posts.Content, BlogId = Blogs.BlogId}).Where(b => b.BlogId == int.Parse(blogId))){
+        Console.WriteLine(obj.Title +" - "+ obj.BlogName);
+        Console.WriteLine(obj.Content);
       }
     }
     else
